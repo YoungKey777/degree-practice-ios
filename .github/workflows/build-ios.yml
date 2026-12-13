@@ -30,6 +30,9 @@ jobs:
       - name: Sync web assets
         run: npx cap sync ios
 
+      - name: Patch web page for iOS audio session
+        run: python3 ci/patch-html.py ios/App/App/public/index.html
+
       - name: Build unsigned archive
         working-directory: ios/App
         run: |
