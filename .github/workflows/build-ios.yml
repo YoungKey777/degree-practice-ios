@@ -24,6 +24,9 @@ jobs:
       - name: Add iOS platform (extracts SPM template, auto-syncs web assets)
         run: npx cap add ios
 
+      - name: Apply iOS audio session override
+        run: cp ci/ios-overrides/AppDelegate.swift ios/App/App/AppDelegate.swift
+
       - name: Sync web assets
         run: npx cap sync ios
 
